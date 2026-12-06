@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Engineering portfolio of Gangin (Alex) Lee, mechanical engineering student at Columbia University.">
+<title>Gangin (Alex) Lee, Mechanical Engineering Portfolio</title>
+<style>
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #000;
+    background: #fff;
+    margin: 0;
+    line-height: 1.55;
+    font-size: 16px;
+  }
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 32px 20px 48px 20px;
+  }
+  h1 {
+    font-size: 28px;
+    margin: 0 0 4px 0;
+    font-weight: bold;
+  }
+  h2 {
+    font-size: 20px;
+    margin: 40px 0 8px 0;
+    padding-top: 20px;
+    border-top: 2px solid #000;
+  }
+  h3 {
+    font-size: 18px;
+    margin: 28px 0 2px 0;
+  }
+  p { margin: 8px 0; }
+  .subtitle {
+    font-style: italic;
+    margin: 0 0 8px 0;
+  }
+  .label { font-weight: bold; }
+  img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #000;
+    margin: 10px 0 4px 0;
+  }
+  .caption {
+    font-size: 14px;
+    margin: 0 0 10px 0;
+  }
+  table {
+    border-collapse: collapse;
+    margin: 12px 0;
+    width: 100%;
+    font-size: 15px;
+  }
+  th, td {
+    border: 1px solid #000;
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { font-weight: bold; }
+  a { color: #000; }
+  footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 2px solid #000;
+    font-size: 15px;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Gangin (Alex) Lee</h1>
+<p>Mechanical Engineering, Columbia University | Class of 2029</p>
+
+<p>My work focuses on mechanical mechanisms, design tradeoffs, and evaluating designs against functional requirements. I personally modeled the deployable wing rocket assembly and the two-cam drawing mechanism in FreeCAD. The additional studies on this page use parametric CadQuery models developed under my requirements and acceptance criteria. Physical prototyping and bench testing were conducted on the rocket project. All other projects are CAD and simulation studies, not physically validated mechanisms.</p>
+
+<p>Seeking Summer 2027 mechanical engineering internships.</p>
+
+<p>Contact: <a href="mailto:alexgangin326@gmail.com">alexgangin326@gmail.com</a> | <a href="https://www.linkedin.com/in/gangin-lee-246375378">linkedin.com/in/gangin-lee-246375378</a></p>
+
+<h2>Selected Projects</h2>
+
+<h3>1. Deployable-Wing Model Rocket</h3>
+<p class="subtitle">Bench testing informed the removal of a separate locking mechanism.</p>
+<p>Three-person mechanical engineering class project.</p>
+<p><span class="label">My contribution:</span> I modeled the deployable wing assembly in FreeCAD, compared sliding and pivoting layouts, prototyped the mechanism, 3D printed parts of the wing assembly prototype, and bench tested the elastic wing retention.</p>
+<p>The wings remained open during testing using elastic retention alone. Based on that result, the team eliminated a separate locking mechanism from the design.</p>
+<p><span class="label">Evidence:</span> Physical prototype and functional bench testing. The rocket flew once; flight performance was not measured.</p>
+<img src="rocket-prototype.jpg" alt="Photograph of the model rocket prototype with its deployable wings open">
+<p class="caption">The prototype with the deployable wings open.</p>
+
+<h3>2. Two-Cam Drawing Mechanism</h3>
+<p class="subtitle">A smaller passing cam geometry required a different carriage layout.</p>
+<p><span class="label">My contribution:</span> I personally modeled the drawing mechanism in FreeCAD.</p>
+<p>Two profiled cams on a shared shaft coordinate the paper motion in X and the pen motion in Y, so the drawing path is encoded in the cam geometry. The initial 20 mm prime radius exceeded the 30 degree pressure-angle limit, reaching 35.77 degrees. A 32 mm radius passed the limit but required a different roller-carriage layout. The retained 70 mm layout kept the existing carriage and lowered guide side loads, with a worst modeled pressure angle of 14.06 degrees. Under a modeled indexing error of ±0.50 degree on the Y cam, the maximum path deviation was 0.172 mm.</p>
+<p><span class="label">Evidence:</span> CAD and computational design evaluation. The indexing result is a modeled sensitivity, not measured drawing accuracy. No physical trials.</p>
+<img src="cam-path-plot.png" alt="Plot of the drawing path encoded in the cam pair, from the model">
+<p class="caption">The drawing path encoded in the cam pair, plotted from the model. The curve stands in for a signature; it is not a scan.</p>
+
+<h3>3. Payload Deployable Mechanism, Rev C to D2</h3>
+<p class="subtitle">The nominal design passed. Expanded tolerance verification did not.</p>
+<p><span class="label">My contribution:</span> I established the requirements and acceptance criteria for a spring-driven deployable panel at a surrogate satellite payload interface. The panel must clear a neighboring payload envelope, reach its stop, and latch against reverse motion.</p>
+<p>Rev C achieved a nominal modeled drive-to-resistance ratio of 1.654, a figure that already includes a +1.00 N·mm modeled drag allowance, above the 1.30 study gate. An expanded review of 8,192 simulated tolerance corners then exposed failures in both drive margin and clearance. The D2 redesign passed all modeled gates, with a latch overlap of 1.297 mm.</p>
+<table>
+<tr><th>Modeled criterion, worst case</th><th>Rev C</th><th>D2</th><th>Study gate</th></tr>
+<tr><td>Drive-to-resistance ratio</td><td>1.084</td><td>1.446</td><td>1.30 minimum</td></tr>
+<tr><td>Continuous clearance bound</td><td>1.789 mm</td><td>4.022 mm</td><td>3.00 mm minimum</td></tr>
+</table>
+<p><span class="label">Evidence:</span> Parametric CadQuery models and computational tolerance verification. Friction and drag remain model assumptions. The mechanism has not been built or physically tested.</p>
+<img src="deployable-assembly.png" alt="CAD projection of the deployable panel assembly at its deployed stop, next to the neighboring payload keep-out">
+<p class="caption">CAD projection of the assembly at the deployed stop, with the neighboring payload keep-out.</p>
+
+<h2>Additional Design Studies</h2>
+
+<h3>Drone Battery Latch</h3>
+<p class="subtitle">Evaluating latch behavior in seated and fault state configurations.</p>
+<p><span class="label">My contribution:</span> Requirements and acceptance criteria for a parametric computational design study.</p>
+<p>The modeled dual-gate interlock reaches a LOCKED indication at 12.00 mm of seated travel. Four modeled fault states, a 1.00 mm shim, a pack seated 0.65 mm proud, a pack raised 9 mm, and the pack absent, all stop at 2.00 mm with a NOT SEATED indication. The ±0.18 mm tolerance stack passed 16 modeled corner checks. The residual predicted blocking overlap at the fault boundary is approximately 0.125 mm.</p>
+<p><span class="label">Evidence:</span> CAD and simulation only. The 120 N retention figure is a design target, not a demonstrated load capacity. No physical trials have been conducted.</p>
+<img src="battery-latch-schematic.png" alt="Schematic of the battery pack seated on the two latch sliders">
+<p class="caption">Latch schematic: the pack seated on the two latch sliders.</p>
+
+<h3>Captured Ground-Transfer Fixture</h3>
+<p class="subtitle">Engagement and interference required separate verification.</p>
+<p><span class="label">My contribution:</span> Requirements and acceptance criteria for a parametric computational design study.</p>
+<p><span class="label">Verification record:</span></p>
+<table>
+<tr><th>Check</th><th>Result</th><th>Target</th><th>Outcome</th></tr>
+<tr><td>Minimum engagement per runner, baseline 82 mm shoe</td><td>22 mm, derived</td><td>30 mm</td><td>Fail, redesigned</td></tr>
+<tr><td>Minimum engagement per runner, lengthened 118 mm shoe</td><td>40 mm, derived</td><td>30 mm</td><td>Pass</td></tr>
+<tr><td>Receiver interference found in offset sweep</td><td>0.500 mm</td><td>None</td><td>Fail, redesigned</td></tr>
+<tr><td>Full-path clearance, revised section</td><td>0.973 mm</td><td>Positive clearance</td><td>Pass</td></tr>
+<tr><td>Entry clearance, revised section</td><td>1.500 mm</td><td>Positive clearance</td><td>Pass</td></tr>
+<tr><td>Lip overlap, revised section</td><td>1.364 mm</td><td>0.75 mm</td><td>Pass</td></tr>
+</table>
+<p>Load capacity and physical jamming were not evaluated.</p>
+<p><span class="label">Evidence:</span> Computational design study. No physical trials have been conducted.</p>
+<img src="transfer-fixture-drawing.png" alt="Drawing of the transfer layout and stand interfaces, nominal plan view">
+<p class="caption">Transfer layout and stand interfaces, nominal plan view.</p>
+
+<h3>Avionics Tray, Vibration Isolation</h3>
+<p class="subtitle">Evaluating off-nominal response and a connector bypass path.</p>
+<p><span class="label">My contribution:</span> Requirements and acceptance criteria for a computational design study.</p>
+<p>The first design passed its nominal checks but failed under offset center of gravity and mount variation, when a stiff connector bypass path drove the worst tone ratio to 1.255. Variant F, with a widened footprint, controlled mounted center of gravity, and matched mounts, passed all five modeled acceptance gates: a worst tone ratio of 0.268 at 110 Hz against a 0.30 limit, a peak response of 3.187 against a 3.50 limit, and static sag of 0.506 mm against a 0.80 mm limit.</p>
+<p><span class="label">Evidence:</span> Simulation only. Damping is an assumed model input. No physical vibration testing has been performed.</p>
+<img src="avionics-tray-drawing.png" alt="Drawing of the avionics tray and mount interfaces for the variant F concept assembly">
+<p class="caption">Tray and mount interfaces, variant F concept assembly.</p>
+
+<h2>Education</h2>
+<p>Columbia University<br>
+B.S. in Mechanical Engineering, expected May 2029<br>
+Dean's List, Spring 2026</p>
+
+<footer>
+<p>Gangin (Alex) Lee | <a href="mailto:alexgangin326@gmail.com">alexgangin326@gmail.com</a> | <a href="https://www.linkedin.com/in/gangin-lee-246375378">LinkedIn</a></p>
+</footer>
+
+</main>
+</body>
+</html>
